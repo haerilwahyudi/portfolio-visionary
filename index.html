@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visionary Edits - Color Grading & Sound Design</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --dark-bg: #080808;
+            --dark-surface: #121212;
+            --text-main: #E0E0E0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(8, 8, 8, 0.95);
+            padding: 20px 0;
+            transition: 0.4s;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: white !important;
+            letter-spacing: 2px;
+        }
+        .navbar-brand span {
+            color: var(--gold);
+        }
+        .nav-link {
+            color: #888 !important;
+            font-weight: 400;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        /* Hero Section */
+        .hero-personal {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-subtitle {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .hero-title {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+        }
+        .hero-title .highlight {
+            font-style: italic;
+            color: var(--gold);
+        }
+        .btn-gold {
+            background-color: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 15px 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+        .btn-gold:hover {
+            background-color: var(--gold);
+            color: black;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .hero-image {
+            position: absolute;
+            right: -100px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 600px;
+            height: 600px;
+            background-image: url('https://source.unsplash.com/600x600/?cinematic,color');
+            background-size: cover;
+            opacity: 0.4;
+            mask-image: linear-gradient(to left, black, transparent);
+            -webkit-mask-image: linear-gradient(to left, black, transparent);
+            border-radius: 20px;
+        }
+
+        /* Section Styling */
+        .section-padding {
+            padding: 100px 0;
+        }
+        .section-label {
+            color: var(--gold);
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .section-title-main {
+            font-size: 3rem;
+            margin-bottom: 50px;
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        @media (max-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+            background: #000;
+        }
+        .portfolio-item.large {
+            grid-column: span 2;
+            height: 500px;
+        }
+        .portfolio-item.small {
+            height: 300px;
+        }
+        .portfolio-item video, 
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .portfolio-item:hover video,
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            opacity: 0;
+            transition: 0.4s;
+        }
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+        .project-name {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        .tag {
+            font-size: 0.7rem;
+            background: rgba(255,255,255,0.1);
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-right: 5px;
+        }
+
+        /* About Section */
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #aaa;
+            border-left: 2px solid var(--gold);
+            padding-left: 30px;
+        }
+        .skill-bar {
+            margin-bottom: 20px;
+        }
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+        .progress {
+            background-color: #222;
+            height: 2px;
+            border-radius: 0;
+        }
+        .progress-bar {
+            background-color: var(--gold);
+        }
+
+        /* Service Highlights */
+        .service-box {
+            border: 1px solid #222;
+            padding: 30px;
+            height: 100%;
+            transition: 0.3s;
+        }
+        .service-box:hover {
+            border-color: var(--gold);
+        }
+        .service-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-surface);
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+        .footer-email {
+            font-size: 2rem;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        .footer-email:hover {
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">VISIONARY<span>.</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#works">Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-personal">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 hero-content">
+                    <span class="hero-subtitle">DaVinci Resolve Specialist</span>
+                    <h1 class="hero-title">
+                        Cinematic Color.<br>
+                        <span class="highlight">Immersive</span> Sound.
+                    </h1>
+                    <p class="mb-4" style="max-width: 500px; color: #888;">
+                        Crafting emotional trailer experiences through precise color grading and impactful sound design. Transforming raw footage into cinematic gold.
+                    </p>
+                    <a href="#works" class="btn btn-gold">View Portfolio</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image d-none d-lg-block"></div>
+    </section>
+
+    <!-- WORKS / PORTFOLIO SECTION -->
+    <section id="works" class="section-padding">
+        <div class="container">
+            <span class="section-label">Selected Projects</span>
+            <h2 class="section-title-main">Color & Sound Reel</h2>
+            
+            <div class="portfolio-grid">
+                <!-- Project 1 (Large - Featured) -->
+                <div class="portfolio-item large">
+                    <img src="https://source.unsplash.com/1200x600/?movies,blur" alt="Featured Project">
+                    <div class="portfolio-overlay">
+                        <span class="project-name">The Last Horizon</span>
+                        <span style="color: #ccc; margin-bottom: 10px;">Movie Trailer</span>
+                        <div>
+                            <span class="tag">DaVinci Resolve</span>
+                            <span class="tag">Color Grading</span>
+                            <span class="tag">Sound Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="portfolio-item small">
+                    <img src="https://source.unsplash.com/600x400/?neon,dark" alt="Project 2">
+                    <div class="portfolio-overlay">
+                        <span class="project-name">Cyber Runners</span>
+                        <span style="color: #ccc;">Game Trailer</span>
+                        <div class="mt-2">
+                            <span class="tag">Neon Grading</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="portfolio-item small">
+                    <img src="https://source.unsplash.com/600x400/?forest,mist" alt="Project 3">
+                    <div class="portfolio-overlay">
+                        <span class="project-name">Silent Forest</span>
+                        <span style="color: #ccc;">Sound Design Reel</span>
+                        <div class="mt-2">
+                            <span class="tag">SFX</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="portfolio-item small">
+                    <img src="https://source.unsplash.com/600x400/?bw,portrait" alt="Project 4">
+                    <div class="portfolio-overlay">
+                        <span class="project-name">Noir Dreams</span>
+                        <span style="color: #ccc;">Color Grading Only</span>
+                        <div class="mt-2">
+                            <span class="tag">B&W Grade</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="portfolio-item small">
+                    <img src="https://source.unsplash.com/600x400/?car,speed" alt="Project 5">
+                    <div class="portfolio-overlay">
+                        <span class="project-name">Velocity</span>
+                        <span style="color: #ccc;">Commercial Ads</span>
+                        <div class="mt-2">
+                            <span class="tag">Full Edit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION (Spesifik sesuai request) -->
+    <section id="services" class="section-padding" style="background-color: #0f0f0f;">
+        <div class="container">
+            <span class="section-label">What I Do</span>
+            <h2 class="section-title-main">Main Services</h2>
+            
+            <div class="row">
+                <!-- Color Grading -->
+                <div class="col-md-6 mb-4">
+                    <div class="service-box">
+                        <div class="service-icon"><i class="bi bi-palette"></i></div>
+                        <h4>Color Grading</h4>
+                        <p class="text-muted">Membuat 'look' sinematik menggunakan DaVinci Resolve. Dari koreksi warna dasar hingga stylizing (teal & orange, vintage, neon, dll) untuk menentukan mood cerita.</p>
+                    </div>
+                </div>
+                <!-- Sound Design -->
+                <div class="col-md-6 mb-4">
+                    <div class="service-box">
+                        <div class="service-icon"><i class="bi bi-speaker"></i></div>
+                        <h4>Sound Design</h4>
+                        <p class="text-muted">Menciptakan ruang suara imersif. Sound effects (SFX), foley, mixing, dan scoring agar trailer terasa 'hidup' dan menghantam emosi penonton.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-5">
+                    <img src="https://source.unsplash.com/500x700/?workspace,monitor" alt="My Workspace" class="img-fluid" style="filter: grayscale(80%) contrast(1.2); border-radius: 4px;">
+                </div>
+                <div class="col-md-6 offset-md-1 mt-5 mt-md-0">
+                    <span class="section-label">About Me</span>
+                    <h2 class="section-title-main">The Storyteller</h2>
+                    <p class="about-text">
+                        Saya adalah editor yang berbasis di <strong>DaVinci Resolve</strong>. Saya percaya warna dan suara adalah jiwa dari sebuah trailer. 
+                        <br><br>
+                        Dengan pengalaman di industri, saya menggabungkan teknik grading sinematik dan sound design yang dinamis untuk memastikan setiap detik karya Anda menyampaikan pesan yang kuat.
+                    </p>
+
+                    <!-- Skills Updated for DaVinci -->
+                    <div class="mt-5">
+                        <div class="skill-bar">
+                            <div class="skill-label">
+                                <span>DaVinci Resolve (Edit, Color, Fairlight)</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-label">
+                                <span>Color Grading & LUT Creation</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-label">
+                                <span>Sound Design & Mixing</span>
+                                <span>88%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer id="contact">
+        <div class="container">
+            <span class="section-label">Let's Connect</span>
+            <h2 class="section-title-main" style="margin-bottom: 20px;">Ready to Grade Your Story?</h2>
+            <a href="mailto:hello@visionaryedits.com" class="footer-email">hello@visionaryedits.com</a>
+            <br><br>
+            <div class="social-icons mt-4">
+                <a href="#" style="color: #888; margin: 0 15px; font-size: 1.2rem;"><i class="bi bi-instagram"></i></a>
+                <a href="#" style="color: #888; margin: 0 15px; font-size: 1.2rem;"><i class="bi bi-youtube"></i></a>
+                <a href="#" style="color: #888; margin: 0 15px; font-size: 1.2rem;"><i class="bi bi-vimeo"></i></a>
+            </div>
+            <p style="margin-top: 50px; color: #555; font-size: 0.8rem;">&copy; 2023 Visionary Edits. Powered by DaVinci Resolve.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
